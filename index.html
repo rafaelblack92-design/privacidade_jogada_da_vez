@@ -22,14 +22,16 @@
         }
         h1 {
             color: #111;
-            border-bottom: 3px solid #00e5ff; /* O ciano neon do seu app */
+            border-bottom: 3px solid #00e5ff; /* Ciano neon do Jogada da Vez */
             padding-bottom: 10px;
             margin-bottom: 20px;
         }
         h2 {
             color: #222;
-            margin-top: 35px;
-            font-size: 1.4em;
+            margin-top: 30px;
+            font-size: 1.3em;
+            border-left: 4px solid #00e5ff;
+            padding-left: 10px;
         }
         p {
             margin-bottom: 15px;
@@ -37,6 +39,7 @@
         }
         ul {
             margin-bottom: 20px;
+            padding-left: 25px;
         }
         li {
             margin-bottom: 8px;
@@ -52,7 +55,15 @@
         .date {
             font-style: italic;
             color: #777;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
+        }
+        .badge {
+            background-color: #e0f7fa;
+            color: #006064;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -60,40 +71,59 @@
 
     <div class="container">
         <h1>Política de Privacidade</h1>
-        <p class="date">Última atualização: 22 de junho de 2026</p>
+        <p class="date">Última atualização: 02 de setembro de 2026</p>
 
-        <p>O aplicativo <strong>Jogada da Vez</strong> foi desenvolvido por Rafael Sales Lins como um serviço suportado por anúncios (Ad-Supported). Este serviço é fornecido sem custo e destina-se a ser utilizado no estado em que se encontra.</p>
+        <p>O aplicativo <strong>Jogada da Vez</strong> foi desenvolvido por <strong>Rafael Sales Lins</strong> como um aplicativo suportado por anúncios com opção de compra no aplicativo (Freemium / In-App Purchase). Este serviço é fornecido sem custo inicial e destina-se a ser utilizado no estado em que se encontra.</p>
 
-        <p>Esta página é usada para informar os visitantes sobre as nossas políticas relativas à coleta, uso e divulgação de Informações Pessoais de quem decide usar o nosso Serviço.</p>
-
-        <p>Se você optar por usar nosso Serviço, você concorda com a coleta e o uso de informações em relação a esta política. Não usaremos ou compartilharemos suas informações com ninguém, exceto conforme descrito nesta Política de Privacidade.</p>
+        <p>Esta página informa os usuários sobre nossas práticas em relação à coleta, uso e divulgação de dados ao utilizar nosso aplicativo. Ao utilizar o Jogada da Vez, você concorda com a coleta e o uso de informações descritos nesta Política de Privacidade.</p>
 
         <h2>1. Coleta e Uso de Informações</h2>
-        <p>Para uma melhor experiência ao usar nosso Serviço, o aplicativo "Jogada da Vez" <strong>não exige</strong> que você forneça nenhuma informação pessoal identificável (como nome, e-mail, telefone ou endereço).</p>
-        <p>Todas as funções principais do aplicativo (rolagem de dados, giros de roleta, sorteios e anotações no placar) são processadas e armazenadas localmente no seu dispositivo. Não possuímos servidores próprios para coletar dados do seu uso diário.</p>
+        <p>O aplicativo <strong>não exige nem coleta informações pessoais identificáveis diretamente</strong> (como seu nome completo, CPF, e-mail pessoal, endereço ou lista de contatos).</p>
+        <p>Todas as preferências de jogo, perfis de roleta, dados de placar e históricos são processados e armazenados localmente no armazenamento seguro do seu próprio dispositivo móvel.</p>
 
-        <h2>2. Serviços de Terceiros</h2>
-        <p>O aplicativo utiliza serviços de terceiros que podem coletar informações para identificá-lo e fornecer anúncios personalizados. Abaixo estão os links para as políticas de privacidade dos provedores de serviços terceirizados usados neste aplicativo:</p>
+        <h2>2. Compras no Aplicativo e Faturamento (Google Play Billing)</h2>
+        <p>O aplicativo oferece uma compra única opcional para <span class="badge">Remoção de Anúncios</span>. A transação financeira é intermediada e processada integralmente pelo <strong>Google Play Billing</strong>.</p>
         <ul>
-            <li><a href="https://policies.google.com/privacy" target="_blank">Google Play Services</a></li>
-            <li><a href="https://policies.google.com/technologies/ads" target="_blank">Google AdMob</a></li>
+            <li><strong>Dados de Pagamento:</strong> Nós <strong>não temos acesso</strong> aos seus dados de cartão de crédito, conta bancária ou informações financeiras confidenciais.</li>
+            <li><strong>Validação de Recibo:</strong> Para certificar e ativar o seu status sem anúncios, um token de validação de compra criptografado é verificado via Firebase Cloud Functions junto à API do Google Play.</li>
         </ul>
 
-        <h2>3. Dados de Registro e Anúncios (Advertising ID)</h2>
-        <p>Queremos informá-lo que os serviços de publicidade de terceiros integrados ao aplicativo (como o Google AdMob) coletam dados de registro e utilizam identificadores de publicidade do dispositivo (Advertising ID).</p>
-        <p>Essas informações são coletadas de forma automatizada e são usadas exclusivamente para fornecer anúncios relevantes aos seus interesses (publicidade direcionada), limitar o número de vezes que você vê o mesmo anúncio e mensurar a eficácia das campanhas publicitárias.</p>
+        <h2>3. Publicidade e Identificadores (Google AdMob)</h2>
+        <p>A versão gratuita do aplicativo exibe publicidade por meio do <strong>Google AdMob</strong>. O AdMob pode coletar e utilizar identificadores de publicidade do dispositivo (como o <em>Google Advertising ID - AAID</em>), dados de localização aproximada e dados de interação para:</p>
+        <ul>
+            <li>Exibir anúncios relevantes e contextuais;</li>
+            <li>Evitar a repetição excessiva do mesmo anúncio (controle de frequência);</li>
+            <li>Detectar e prevenir fraudes de cliques ou impressões.</li>
+        </ul>
+        <p><em>Usuários que adquirem a versão "Remover Anúncios" têm a exibição de anúncios desativada permanentemente.</em></p>
 
-        <h2>4. Segurança</h2>
-        <p>Valorizamos a sua confiança em usar o nosso aplicativo. Embora não coletemos seus dados de jogo, lembramos que nenhum método de transmissão pela internet ou método de armazenamento eletrônico é 100% seguro e confiável. Não podemos garantir a segurança absoluta dos dados processados por componentes de terceiros.</p>
+        <h2>4. Telemetria e Diagnóstico de Falhas (Firebase)</h2>
+        <p>Para melhorar continuamente a estabilidade e usabilidade do aplicativo, utilizamos serviços analíticos fornecidos pela Google:</p>
+        <ul>
+            <li><strong>Google Analytics for Firebase:</strong> Coleta métricas estatísticas e anônimas de uso (como tempo de permanência em telas, frequência de sorteios e recursos mais utilizados), permitindo aprimorar o design e a experiência do jogador.</li>
+            <li><strong>Firebase Crashlytics:</strong> Coleta relatórios de erros, dados técnicos do dispositivo (modelo, versão do Android) e rastreamento de travamentos de forma anônima para que possamos corrigir falhas rapidamente.</li>
+        </ul>
 
-        <h2>5. Privacidade e Público-Alvo</h2>
-        <p>Este Serviço é direcionado a usuários com idade igual ou superior a 13 anos. O aplicativo não é voltado para crianças menores de 13 anos e não coletamos intencionalmente informações pessoalmente identificáveis dessa faixa etária. No caso de descobrirmos que uma criança menor de 13 anos forneceu informações pessoais através de serviços de terceiros, encorajamos os pais ou responsáveis a entrarem em contato para que possamos tomar as devidas providências.</p>
+        <h2>5. Provedores e Serviços de Terceiros</h2>
+        <p>O aplicativo integra serviços de terceiros que possuem suas próprias políticas de privacidade. Recomendamos a leitura das diretrizes de cada provedor:</p>
+        <ul>
+            <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Services</a></li>
+            <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob</a></li>
+            <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google Analytics for Firebase & Crashlytics</a></li>
+        </ul>
 
-        <h2>6. Mudanças nesta Política de Privacidade</h2>
-        <p>Podemos atualizar nossa Política de Privacidade de tempos em tempos. É aconselhável que você revise esta página periodicamente para verificar quaisquer alterações. Notificaremos você sobre quaisquer mudanças publicando a nova Política de Privacidade nesta página.</p>
+        <h2>6. Segurança dos Dados</h2>
+        <p>A segurança dos seus dados é prioridade. Empregamos práticas recomendadas pelo setor e conexões criptografadas (HTTPS/TLS) em todas as comunicações com os serviços do Google. No entanto, nenhum método de transmissão pela internet é 100% imune, e nos esforçamos ao máximo para proteger suas informações.</p>
+
+        <h2>7. Privacidade de Crianças</h2>
+        <p>Nossos Serviços não são direcionados a crianças menores de 13 anos. Não coletamos intencionalmente dados pessoais de crianças. Caso algum pai ou responsável identifique que dados foram involuntariamente processados por serviços parceiros, solicitamos que entre em contato para que possamos realizar os esclarecimentos cabíveis.</p>
+
+        <h2>8. Alterações nesta Política de Privacidade</h2>
+        <p>Podemos atualizar nossa Política de Privacidade periodicamente para refletir novas funcionalidades ou mudanças regulatórias. Recomendamos a consulta regular desta página. Qualquer alteração entra em vigor imediatamente após sua publicação neste endereço.</p>
 
         <h2>9. Contato</h2>
-        <p>Se você tiver dúvidas sobre esta política, entre em contato pelo e-mail: <a href="mailto:suportelinsrafa@gmail.com?subject=Suporte do Jogada da VEZ"><strong>suportelinsrafa@gmail.com</strong></a></p>       
+        <p>Se você tiver quaisquer dúvidas, sugestões ou solicitações relacionadas a esta Política de Privacidade, entre em contato conosco:</p>
+        <p>📧 E-mail: <a href="mailto:suportelinsrafa@gmail.com?subject=Privacidade - Jogada da VEZ"><strong>suportelinsrafa@gmail.com</strong></a></p>
     </div>
 
 </body>
