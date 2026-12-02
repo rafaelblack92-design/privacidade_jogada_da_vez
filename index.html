@@ -39,9 +39,10 @@
       --hero-start: #070B12;
       --hero-mid: #161032;
       --hero-end: #005B66;
-      --shadow-card: 0 2px 10px rgba(0, 131, 143, 0.08), 0 8px 24px rgba(10, 14, 24, 0.06);
+      --shadow-card: 0 2px 10px rgba(0, 131, 143, 0.06), 0 8px 24px rgba(10, 14, 24, 0.05);
       --radius-card: 18px;
       --radius-pill: 999px;
+      --topbar-h: 58px;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -125,27 +126,36 @@
       font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
       color: var(--on-bg);
-      line-height: 1.68;
+      line-height: 1.72;
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Barra superior fixa inspirada na TopAppBar */
+    svg.icon {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* Barra superior fixa + linha de progresso de leitura */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
     }
 
     .topbar-inner {
-      max-width: 860px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 18px;
+      min-height: var(--topbar-h);
+      padding: 8px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -159,8 +169,9 @@
       text-decoration: none;
       color: var(--on-surface);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       letter-spacing: -0.01em;
+      min-width: 0;
     }
 
     .brand-logo-sm {
@@ -178,10 +189,17 @@
       font-size: 0.72rem;
       font-weight: 500;
       color: var(--on-surface-variant);
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
-    .theme-btn {
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -189,20 +207,38 @@
       color: var(--on-surface);
       border: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
       border-radius: var(--radius-pill);
-      padding: 7px 14px;
-      font-size: 0.84rem;
+      padding: 7px 13px;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
-    .theme-btn:hover {
+    .action-btn:hover {
       background: var(--primary-container);
       color: var(--on-primary-container);
     }
 
-    .theme-btn:active {
+    .action-btn:active {
       transform: scale(0.97);
+    }
+
+    .action-btn svg.icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .reading-track {
+      height: 3px;
+      width: 100%;
+      background: color-mix(in srgb, var(--outline) 30%, transparent);
+    }
+
+    .reading-progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--tertiary), var(--primary), var(--secondary));
+      transition: width 0.08s linear;
     }
 
     /* Cabeçalho Hero com estética arcade oficial do Jogada da VEZ */
@@ -210,9 +246,8 @@
       position: relative;
       background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-mid) 52%, var(--hero-end) 100%);
       color: #FFFFFF;
-      padding: 42px 20px 68px;
-      text-align: center;
-      overflow: hidden;
+      padding: 36px 20px 46px;
+      overflow-x: clip;
     }
 
     .hero::before {
@@ -220,13 +255,12 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 18% 22%, rgba(0, 229, 255, 0.20), transparent 46%),
+        radial-gradient(circle at 16% 22%, rgba(0, 229, 255, 0.18), transparent 45%),
         radial-gradient(circle at 82% 24%, rgba(156, 39, 176, 0.22), transparent 44%),
         radial-gradient(circle at 75% 84%, rgba(76, 175, 80, 0.16), transparent 44%);
       pointer-events: none;
     }
 
-    /* Detalhe sutil neon na base do hero */
     .hero-accent-bar {
       position: absolute;
       bottom: 0;
@@ -234,103 +268,263 @@
       right: 0;
       height: 4px;
       background: linear-gradient(90deg, #A82525 0%, #6C0D91 32%, #00E5FF 68%, #4CAF50 100%);
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .hero-inner {
       position: relative;
-      max-width: 780px;
+      max-width: 1080px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex: 1 1 540px;
     }
 
     .app-icon-wrap {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 16px;
-      border-radius: 22px;
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
       background: #000000;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(0, 229, 255, 0.35), 0 0 22px rgba(0, 229, 255, 0.22);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(0, 229, 255, 0.38), 0 0 20px rgba(0, 229, 255, 0.2);
       overflow: hidden;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 3.6vw, 2.25rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.18;
+      line-height: 1.15;
     }
 
     .hero p {
-      margin: 0 auto;
-      max-width: 630px;
-      font-size: 1rem;
+      margin: 0;
+      max-width: 620px;
+      font-size: 0.98rem;
       color: rgba(255, 255, 255, 0.92);
     }
 
     .trust-pills {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 8px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(0, 229, 255, 0.35);
       color: #FFFFFF;
     }
 
-    .meta-bar {
-      margin-top: 16px;
-      font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.84);
+    .pill svg.icon {
+      width: 14px;
+      height: 14px;
     }
 
-    /* Container principal estilo ElevatedCard do Material 3 */
-    .container {
-      max-width: 860px;
-      margin: -26px auto 48px;
-      padding: 0 16px;
-      position: relative;
-      z-index: 2;
+    .hero-meta-box {
+      background: rgba(10, 14, 24, 0.45);
+      border: 1px solid rgba(0, 229, 255, 0.26);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.65;
+      flex-shrink: 0;
     }
 
-    .stack {
+    .hero-meta-box div strong {
+      color: #FFFFFF;
+    }
+
+    /* Faixa horizontal fixa no mobile (< 900px) */
+    .mobile-toc {
+      display: none;
+      position: sticky;
+      top: calc(var(--topbar-h) + 3px);
+      z-index: 25;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+    }
+
+    .mobile-toc-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      scrollbar-width: none;
+    }
+
+    .mobile-toc-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-toc a {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-variant);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mobile-toc a.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+
+    /* Layout Editorial em 2 Colunas (Sidebar Sticky + Conteúdo) */
+    .page-layout {
+      max-width: 1120px;
+      margin: 28px auto 56px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--topbar-h) + 24px);
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    .m3-card {
+    .sidebar-panel {
       background: var(--surface);
       border: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-card);
-      padding: clamp(20px, 3.5vw, 32px);
+      padding: 16px 12px;
     }
 
-    /* Destaque verde (VerdeEscuro / NeonGreen do app) */
+    .sidebar-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 10px 10px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border-left: 3px solid transparent;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.3;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sidebar-nav a:hover {
+      background: var(--surface-variant);
+      color: var(--on-surface);
+    }
+
+    .sidebar-nav a.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .sidebar-top-link {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+    }
+
+    .sidebar-top-link a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .sidebar-top-link a:hover {
+      background: var(--surface-variant);
+    }
+
+    .sidebar-trust {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .sidebar-trust-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* Coluna de Leitura Editorial */
+    .editorial-content {
+      min-width: 0;
+      max-width: 760px;
+    }
+
     .summary-card {
       background: var(--secondary-container);
       color: var(--on-secondary-container);
-      border: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+      border: 1px solid color-mix(in srgb, var(--secondary) 32%, transparent);
       border-radius: var(--radius-card);
       padding: 20px 22px;
       display: flex;
       gap: 14px;
       align-items: flex-start;
+      margin-bottom: 32px;
     }
 
     .summary-icon {
@@ -342,8 +536,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
       flex-shrink: 0;
+    }
+
+    .summary-icon svg.icon {
+      width: 22px;
+      height: 22px;
     }
 
     .summary-card strong {
@@ -358,59 +556,21 @@
       color: var(--on-secondary-container);
     }
 
-    /* Índice estilo chips navegáveis */
-    .section-eyebrow {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin: 0 0 10px 4px;
-    }
-
-    nav.toc-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    nav.toc-grid a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-variant);
-      color: var(--on-surface);
-      text-decoration: none;
-      font-size: 0.87rem;
-      font-weight: 500;
-      border: 1px solid transparent;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    nav.toc-grid a:hover {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: color-mix(in srgb, var(--primary) 40%, transparent);
-    }
-
-    /* Seções da política com ícones tonais Material 3 */
     .policy-section {
-      scroll-margin-top: 76px;
+      scroll-margin-top: calc(var(--topbar-h) + 28px);
+      padding-bottom: 28px;
     }
 
     .policy-section + .policy-section {
-      margin-top: 28px;
-      padding-top: 26px;
-      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      padding-top: 28px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
     }
 
     .sec-head {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .sec-badge {
@@ -420,10 +580,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
       flex-shrink: 0;
       background: var(--primary-container);
       color: var(--on-primary-container);
+    }
+
+    .sec-badge svg.icon {
+      width: 20px;
+      height: 20px;
     }
 
     .sec-badge.green {
@@ -438,21 +602,22 @@
 
     h2 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       font-weight: 700;
       color: var(--on-surface);
       line-height: 1.3;
+      letter-spacing: -0.01em;
     }
 
     h3 {
       font-size: 1rem;
       font-weight: 700;
-      margin: 16px 0 6px;
+      margin: 18px 0 6px;
       color: var(--primary);
     }
 
     p {
-      margin: 0 0 11px;
+      margin: 0 0 12px;
       color: var(--on-surface);
     }
 
@@ -461,18 +626,18 @@
     }
 
     ul {
-      margin: 6px 0 12px;
+      margin: 6px 0 14px;
       padding-left: 20px;
     }
 
     li {
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       color: var(--on-surface);
     }
 
     .muted {
       color: var(--on-surface-variant);
-      font-size: 0.93rem;
+      font-size: 0.94rem;
     }
 
     .inline-badge {
@@ -488,30 +653,31 @@
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .info-tile {
-      background: var(--surface-variant);
+      background: var(--surface);
       border-radius: 14px;
-      padding: 14px 16px;
-      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      padding: 15px 16px;
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      box-shadow: var(--shadow-card);
     }
 
     .info-tile .label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--primary);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .info-tile .value {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--on-surface);
       line-height: 1.5;
     }
@@ -519,18 +685,20 @@
     .security-list {
       list-style: none;
       padding: 0;
-      margin: 12px 0 0;
+      margin: 14px 0 0;
       display: grid;
       gap: 10px;
     }
 
     .security-list li {
       margin: 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-variant);
-      border-left: 3px solid var(--primary);
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      border-left: 4px solid var(--primary);
       font-size: 0.95rem;
+      box-shadow: var(--shadow-card);
     }
 
     .security-list li.accent-green {
@@ -548,9 +716,13 @@
     .partner-links {
       list-style: none;
       padding: 0;
-      margin: 12px 0 0;
+      margin: 14px 0 0;
       display: grid;
       gap: 10px;
+    }
+
+    .partner-links li {
+      margin: 0;
     }
 
     .partner-links li a {
@@ -558,13 +730,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: var(--surface-variant);
-      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      box-shadow: var(--shadow-card);
       color: var(--on-surface);
       text-decoration: none;
       font-weight: 600;
+      font-size: 0.94rem;
       transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
 
@@ -576,18 +750,66 @@
     }
 
     .partner-links .ext-arrow {
-      font-size: 0.95rem;
+      display: inline-flex;
       color: var(--primary);
       flex-shrink: 0;
+    }
+
+    /* Resumo técnico colapsável para leitura rápida */
+    .tech-details {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .tech-details summary {
+      list-style: none;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .tech-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tech-details summary:hover {
+      background: color-mix(in srgb, var(--primary-container) 35%, transparent);
+    }
+
+    .tech-details .chevron {
+      transition: transform 0.2s ease;
+    }
+
+    .tech-details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .tech-details-body {
+      padding: 12px 16px 14px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: 6px;
     }
 
     .contact-card {
       background: var(--primary-container);
       color: var(--on-primary-container);
-      border-radius: 16px;
-      padding: 20px 22px;
+      border-radius: 18px;
+      padding: 22px 24px;
       margin-top: 14px;
-      border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
     }
 
     .contact-card p {
@@ -609,6 +831,13 @@
       font-weight: 700;
     }
 
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
     .btn-email,
     .contact-card a.btn-email {
       display: inline-flex;
@@ -616,31 +845,47 @@
       gap: 8px;
       background-color: var(--primary);
       color: var(--on-primary);
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.95rem;
-      margin-top: 10px;
+      font-size: 0.93rem;
       text-decoration: none;
-      box-shadow: 0 3px 12px color-mix(in srgb, var(--primary) 32%, transparent);
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 30%, transparent);
       transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-email:hover,
     .contact-card a.btn-email:hover {
-      filter: brightness(0.93);
+      filter: brightness(0.92);
       transform: translateY(-1px);
       text-decoration: none;
-      box-shadow: 0 5px 16px color-mix(in srgb, var(--primary) 42%, transparent);
     }
 
-    .btn-email:active,
-    .contact-card a.btn-email:active {
-      transform: translateY(0);
+    .btn-copy-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      color: var(--on-surface);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-copy-inline:hover {
+      background: var(--surface-variant);
+    }
+
+    .btn-copy-inline:active {
+      transform: scale(0.97);
     }
 
     .contact-hint {
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 0.86rem;
       opacity: 0.88;
       line-height: 1.5;
@@ -648,7 +893,7 @@
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86em;
+      font-size: 0.85em;
       background: color-mix(in srgb, var(--primary-container) 55%, var(--surface-variant));
       color: var(--on-surface);
       padding: 2px 6px;
@@ -656,34 +901,39 @@
     }
 
     footer {
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
       text-align: center;
       color: var(--on-surface-variant);
       font-size: 0.86rem;
-      padding: 8px 16px 40px;
+      padding: 24px 16px 42px;
     }
 
+    /* Botão flutuante Voltar ao Topo */
     .back-to-top {
       position: fixed;
       right: 20px;
       bottom: 22px;
-      z-index: 30;
+      z-index: 35;
       width: 48px;
       height: 48px;
       border-radius: 16px;
       border: none;
       background-color: var(--primary);
       color: var(--on-primary);
-      font-size: 1.25rem;
-      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 36%, rgba(0, 0, 0, 0.25));
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 35%, rgba(0, 0, 0, 0.22));
       opacity: 0;
       visibility: hidden;
       transform: translateY(14px);
       transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, filter 0.15s ease;
+    }
+
+    .back-to-top svg.icon {
+      width: 22px;
+      height: 22px;
     }
 
     .back-to-top.visible {
@@ -701,40 +951,121 @@
       transform: scale(0.95);
     }
 
-    @media (max-width: 560px) {
+    /* Notificação discreta ao copiar e-mail */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 40;
+      transform: translate(-50%, 16px);
+      background: var(--on-bg);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+      .sidebar {
+        display: none;
+      }
+      .mobile-toc {
+        display: block;
+      }
+      .page-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 22px;
+      }
+      .editorial-content {
+        max-width: 100%;
+      }
+      .policy-section {
+        scroll-margin-top: calc(var(--topbar-h) + 64px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 8px 14px;
+      }
+      .action-label-desktop {
+        display: none;
+      }
+      .hero {
+        padding: 28px 16px 38px;
+      }
+      .hero-main {
+        flex-direction: column;
+        gap: 14px;
+      }
+      .hero-meta-box {
+        width: 100%;
+      }
       .summary-card {
         flex-direction: column;
       }
-      .topbar-inner {
-        padding: 10px 14px;
+      .page-layout {
+        padding: 0 16px;
       }
     }
 
     @media print {
-      .topbar, .hero-accent-bar, .toc-card, .back-to-top {
-        display: none;
+      .topbar,
+      .mobile-toc,
+      .sidebar,
+      .hero-accent-bar,
+      .back-to-top,
+      .toast,
+      .btn-copy-inline {
+        display: none !important;
       }
       .hero {
         background: none;
         color: #000000;
-        padding: 12px 0;
+        padding: 8px 0 18px;
+        border-bottom: 2px solid #CCCCCC;
       }
-      .hero p, .meta-bar, .pill {
-        color: #333333;
+      .hero p,
+      .pill,
+      .hero-meta-box {
+        color: #222222;
+        background: none;
         border-color: #CCCCCC;
       }
-      .container {
-        margin-top: 0;
+      .page-layout {
+        display: block;
+        margin: 18px 0;
+        padding: 0;
       }
-      .m3-card {
+      .editorial-content {
+        max-width: 100%;
+      }
+      .security-list li,
+      .info-tile,
+      .partner-links li a {
         box-shadow: none;
-        border: 1px solid #DDDDDD;
+      }
+      .tech-details {
+        display: block;
       }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#topo">
         <span class="brand-logo-sm" aria-hidden="true">
@@ -775,76 +1106,179 @@
           <span class="brand-sub">Política de Privacidade</span>
         </span>
       </a>
-      <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
-        <span id="themeIcon" aria-hidden="true">🌙</span>
-        <span id="themeLabel">Tema</span>
-      </button>
-    </div>
-  </div>
 
-  <header class="hero" id="topo">
+      <div class="topbar-actions">
+        <button type="button" class="action-btn" id="copyEmailTop" aria-label="Copiar e-mail de suporte" title="Copiar e-mail de suporte">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span class="action-label-desktop">Copiar e-mail</span>
+        </button>
+
+        <button type="button" class="action-btn" id="printPageBtn" aria-label="Imprimir ou salvar em PDF" title="Imprimir ou salvar em PDF">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span class="action-label-desktop">PDF</span>
+        </button>
+
+        <button type="button" class="action-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Tema</span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-track" aria-hidden="true">
+      <div class="reading-progress" id="readingProgress"></div>
+    </div>
+  </header>
+
+  <section class="hero" id="topo">
     <div class="hero-inner">
-      <div class="app-icon-wrap" aria-hidden="true">
-        <!-- Ícone oficial do Jogada da VEZ (dados vermelho e azul + peão verde em anel ciano neon) -->
-        <svg viewBox="0 0 108 108" width="84" height="84" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="cyanRing" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#26F2FF"/>
-              <stop offset="100%" stop-color="#00BCD4"/>
-            </linearGradient>
-          </defs>
-          <rect width="108" height="108" fill="#000000"/>
-          <circle cx="54" cy="54" r="47" fill="#000000" stroke="url(#cyanRing)" stroke-width="5"/>
-          <!-- Dado Azul -->
-          <polygon points="18,52 36,42 62,55 44,65" fill="#3A66CC" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="18,52 44,65 44,91 18,78" fill="#365CC5" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="44,65 62,55 62,81 44,91" fill="#2B4EA8" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="24" cy="60" r="2.2" fill="#000000"/>
-          <circle cx="38" cy="67" r="2.2" fill="#000000"/>
-          <circle cx="31" cy="71.5" r="2.2" fill="#000000"/>
-          <circle cx="24" cy="76" r="2.2" fill="#000000"/>
-          <circle cx="38" cy="83" r="2.2" fill="#000000"/>
-          <circle cx="57" cy="63" r="2.2" fill="#000000"/>
-          <circle cx="53" cy="73" r="2.2" fill="#000000"/>
-          <circle cx="49" cy="83" r="2.2" fill="#000000"/>
-          <!-- Dado Vermelho -->
-          <polygon points="52,16 74,27 52,39 30,27" fill="#C62828" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="30,27 52,39 52,65 30,53" fill="#A82525" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="52,39 74,27 74,53 52,65" fill="#8E1B1B" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <ellipse cx="52" cy="27.5" rx="4" ry="2.2" fill="#000000"/>
-          <circle cx="36" cy="36" r="2.3" fill="#000000"/>
-          <circle cx="41" cy="46" r="2.3" fill="#000000"/>
-          <circle cx="46" cy="56" r="2.3" fill="#000000"/>
-          <circle cx="68" cy="36" r="2.3" fill="#000000"/>
-          <circle cx="63" cy="46" r="2.3" fill="#000000"/>
-          <circle cx="58" cy="56" r="2.3" fill="#000000"/>
-          <!-- Peão Verde -->
-          <path d="M71,53 L63,76 C63,80 69,83 76,83 C83,83 89,80 89,76 L81,53 Z" fill="#32B832" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M63,76 C63,80 69,83 76,83 C83,83 89,80 89,76 L89,81 C89,85 83,88 76,88 C69,88 63,85 63,81 Z" fill="#269626" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="76" cy="46" r="9.5" fill="#38C738" stroke="#000000" stroke-width="2.5"/>
-        </svg>
+      <div class="hero-main">
+        <div class="app-icon-wrap" aria-hidden="true">
+          <!-- Ícone oficial do Jogada da VEZ (dados vermelho e azul + peão verde em anel ciano neon) -->
+          <svg viewBox="0 0 108 108" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cyanRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#26F2FF"/>
+                <stop offset="100%" stop-color="#00BCD4"/>
+              </linearGradient>
+            </defs>
+            <rect width="108" height="108" fill="#000000"/>
+            <circle cx="54" cy="54" r="47" fill="#000000" stroke="url(#cyanRing)" stroke-width="5"/>
+            <!-- Dado Azul -->
+            <polygon points="18,52 36,42 62,55 44,65" fill="#3A66CC" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="18,52 44,65 44,91 18,78" fill="#365CC5" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="44,65 62,55 62,81 44,91" fill="#2B4EA8" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="24" cy="60" r="2.2" fill="#000000"/>
+            <circle cx="38" cy="67" r="2.2" fill="#000000"/>
+            <circle cx="31" cy="71.5" r="2.2" fill="#000000"/>
+            <circle cx="24" cy="76" r="2.2" fill="#000000"/>
+            <circle cx="38" cy="83" r="2.2" fill="#000000"/>
+            <circle cx="57" cy="63" r="2.2" fill="#000000"/>
+            <circle cx="53" cy="73" r="2.2" fill="#000000"/>
+            <circle cx="49" cy="83" r="2.2" fill="#000000"/>
+            <!-- Dado Vermelho -->
+            <polygon points="52,16 74,27 52,39 30,27" fill="#C62828" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="30,27 52,39 52,65 30,53" fill="#A82525" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="52,39 74,27 74,53 52,65" fill="#8E1B1B" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="52" cy="27.5" rx="4" ry="2.2" fill="#000000"/>
+            <circle cx="36" cy="36" r="2.3" fill="#000000"/>
+            <circle cx="41" cy="46" r="2.3" fill="#000000"/>
+            <circle cx="46" cy="56" r="2.3" fill="#000000"/>
+            <circle cx="68" cy="36" r="2.3" fill="#000000"/>
+            <circle cx="63" cy="46" r="2.3" fill="#000000"/>
+            <circle cx="58" cy="56" r="2.3" fill="#000000"/>
+            <!-- Peão Verde -->
+            <path d="M71,53 L63,76 C63,80 69,83 76,83 C83,83 89,80 89,76 L81,53 Z" fill="#32B832" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M63,76 C63,80 69,83 76,83 C83,83 89,80 89,76 L89,81 C89,85 83,88 76,88 C69,88 63,85 63,81 Z" fill="#269626" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="76" cy="46" r="9.5" fill="#38C738" stroke="#000000" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Política de Privacidade</h1>
+          <p>
+            Transparência completa sobre como o aplicativo <strong>Jogada da VEZ</strong> trata suas
+            preferências de jogo, anúncios, diagnósticos e compras opcionais no seu aparelho Android.
+          </p>
+          <div class="trust-pills">
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="8" x2="22" y2="13"/><line x1="22" y1="8" x2="17" y2="13"/>
+              </svg>
+              Sem Cadastro ou Login
+            </span>
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+              Perfis e Placares Locais
+            </span>
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              Compra Segura via Google Play
+            </span>
+          </div>
+        </div>
       </div>
-      <h1>Política de Privacidade</h1>
-      <p>
-        Transparência completa sobre como o aplicativo <strong>Jogada da VEZ</strong> trata suas
-        preferências de jogo, anúncios, diagnósticos e compras opcionais no seu aparelho Android.
-      </p>
-      <div class="trust-pills">
-        <span class="pill">🎲 Sem Cadastro ou Login</span>
-        <span class="pill">📱 Perfis e Placares Locais</span>
-        <span class="pill">🔐 Compra Segura via Google Play</span>
-      </div>
-      <div class="meta-bar">
-        Desenvolvedor: <strong>Rafael Sales Lins</strong> &bull; Versão: <strong>1.0.0</strong> &bull; Atualizado em <strong>Novembro de 2026</strong>
+
+      <div class="hero-meta-box">
+        <div><strong>Desenvolvedor:</strong> Rafael Sales Lins</div>
+        <div><strong>Versão:</strong> 1.0.0</div>
+        <div><strong>Atualizado em:</strong> Dezembro de 2026</div>
       </div>
     </div>
     <div class="hero-accent-bar" aria-hidden="true"></div>
-  </header>
+  </section>
 
-  <main class="container">
-    <div class="stack">
+  <!-- Navegação rápida fixa para telas menores -->
+  <nav class="mobile-toc" aria-label="Navegação rápida entre seções">
+    <div class="mobile-toc-scroll" id="mobileToc">
+      <a href="#coleta-uso" class="active">1. Coleta e uso</a>
+      <a href="#compras">2. Compras</a>
+      <a href="#publicidade">3. Publicidade</a>
+      <a href="#telemetria">4. Telemetria</a>
+      <a href="#terceiros">5. Terceiros</a>
+      <a href="#permissoes">6. Permissões</a>
+      <a href="#seguranca">7. Segurança</a>
+      <a href="#criancas">8. Crianças</a>
+      <a href="#alteracoes">9. Alterações</a>
+      <a href="#contato">10. Contato (LGPD)</a>
+    </div>
+  </nav>
+
+  <main class="page-layout">
+    <!-- Sidebar fixa no desktop -->
+    <aside class="sidebar" aria-label="Índice lateral da política">
+      <div class="sidebar-panel">
+        <p class="sidebar-eyebrow">Nesta página</p>
+        <nav class="sidebar-nav" id="sidebarNav">
+          <a href="#coleta-uso" class="active">1. Coleta e uso</a>
+          <a href="#compras">2. Compras no app</a>
+          <a href="#publicidade">3. Publicidade (AdMob)</a>
+          <a href="#telemetria">4. Telemetria (Firebase)</a>
+          <a href="#terceiros">5. Serviços de terceiros</a>
+          <a href="#permissoes">6. Permissões</a>
+          <a href="#seguranca">7. Segurança</a>
+          <a href="#criancas">8. Crianças</a>
+          <a href="#alteracoes">9. Alterações</a>
+          <a href="#contato">10. Contato (LGPD)</a>
+        </nav>
+        <div class="sidebar-top-link">
+          <a href="#topo">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m18 15-6-6-6 6"/>
+            </svg>
+            Voltar ao topo
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-trust">
+        <div class="sidebar-trust-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          Privacidade por Padrão
+        </div>
+        Sem cadastro ou login. Perfis da Roleta, Dados e Placares ficam salvos localmente no aparelho.
+      </div>
+    </aside>
+
+    <!-- Conteúdo editorial -->
+    <article class="editorial-content">
       <div class="summary-card">
-        <div class="summary-icon" aria-hidden="true">🛡️</div>
+        <div class="summary-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
         <div>
           <strong>Resumo direto: diversão sem cadastro e seus dados de jogo ficam com você</strong>
           <p>
@@ -856,227 +1290,287 @@
         </div>
       </div>
 
-      <section class="m3-card toc-card" aria-label="Navegação rápida">
-        <p class="section-eyebrow">Navegação rápida</p>
-        <nav class="toc-grid">
-          <a href="#coleta-uso">1. Coleta e uso</a>
-          <a href="#compras">2. Compras no app</a>
-          <a href="#publicidade">3. Publicidade (AdMob)</a>
-          <a href="#telemetria">4. Telemetria (Firebase)</a>
-          <a href="#terceiros">5. Serviços de terceiros</a>
-          <a href="#permissoes">6. Permissões</a>
-          <a href="#seguranca">7. Segurança</a>
-          <a href="#criancas">8. Crianças</a>
-          <a href="#alteracoes">9. Alterações</a>
-          <a href="#contato">10. Contato e Suporte</a>
-        </nav>
+      <section id="coleta-uso" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 8.5h.01"/><path d="M15.5 8.5h.01"/><path d="M12 12h.01"/><path d="M8.5 15.5h.01"/><path d="M15.5 15.5h.01"/>
+            </svg>
+          </div>
+          <h2>1. Coleta e uso de informações</h2>
+        </div>
+        <p>
+          Esta página informa os usuários sobre nossas práticas em relação à coleta, uso e divulgação de
+          informações ao utilizar o <strong>Jogada da VEZ</strong>. Ao utilizar o aplicativo, você concorda
+          com os termos descritos nesta Política de Privacidade.
+        </p>
+        <p>
+          O aplicativo <strong>não exige nem coleta informações pessoais identificáveis diretamente</strong>
+          (como nome completo, CPF, e-mail pessoal, endereço ou lista de contatos).
+        </p>
+        <p class="muted">
+          Todas as preferências de jogo, perfis da <em>Roda Roleta</em>, configurações de <em>Dados</em>,
+          dados de <em>Placar</em>, <em>Toque da Sorte</em> e históricos são processados e armazenados localmente
+          no armazenamento privado do seu próprio dispositivo móvel.
+        </p>
       </section>
 
-      <article class="m3-card">
-        <section id="coleta-uso" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">🎲</div>
-            <h2>1. Coleta e uso de informações</h2>
+      <section id="compras" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
           </div>
-          <p>
-            Esta página informa os usuários sobre nossas práticas em relação à coleta, uso e divulgação de
-            informações ao utilizar o <strong>Jogada da VEZ</strong>. Ao utilizar o aplicativo, você concorda
-            com os termos descritos nesta Política de Privacidade.
-          </p>
-          <p>
-            O aplicativo <strong>não exige nem coleta informações pessoais identificáveis diretamente</strong>
-            (como nome completo, CPF, e-mail pessoal, endereço ou lista de contatos).
-          </p>
-          <p class="muted">
-            Todas as preferências de jogo, perfis da <em>Roda Roleta</em>, configurações de <em>Dados</em>,
-            dados de <em>Placar</em> e históricos são processados e armazenados localmente no armazenamento
-            privado do seu próprio dispositivo móvel.
-          </p>
-        </section>
+          <h2>2. Compras no aplicativo e faturamento (Google Play Billing)</h2>
+        </div>
+        <p>
+          O aplicativo oferece uma compra única opcional para <span class="inline-badge">Remoção de Anúncios</span>.
+          Toda a transação financeira é intermediada e processada integralmente pelo <strong>Google Play Billing</strong>.
+        </p>
+        <div class="info-grid">
+          <div class="info-tile">
+            <span class="label">Dados de Pagamento</span>
+            <span class="value">Nós <strong>não temos acesso</strong> aos seus dados de cartão de crédito, conta bancária, PIX ou informações financeiras confidenciais.</span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Validação de Recibo</span>
+            <span class="value">Para certificar e ativar o status sem anúncios, um token de validação criptografado é verificado via <strong>Firebase Cloud Functions</strong> junto à API oficial do Google Play.</span>
+          </div>
+        </div>
+      </section>
 
-        <section id="compras" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge green" aria-hidden="true">⭐</div>
-            <h2>2. Compras no aplicativo e faturamento (Google Play Billing)</h2>
+      <section id="publicidade" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge purple" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+            </svg>
           </div>
-          <p>
-            O aplicativo oferece uma compra única opcional para <span class="inline-badge">Remoção de Anúncios</span>.
-            Toda a transação financeira é intermediada e processada integralmente pelo <strong>Google Play Billing</strong>.
-          </p>
-          <div class="info-grid">
-            <div class="info-tile">
-              <span class="label">Dados de Pagamento</span>
-              <span class="value">Nós <strong>não temos acesso</strong> aos seus dados de cartão de crédito, conta bancária, PIX ou informações financeiras confidenciais.</span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Validação de Recibo</span>
-              <span class="value">Para certificar e ativar o status sem anúncios, um token de validação criptografado é verificado via <strong>Firebase Cloud Functions</strong> junto à API oficial do Google Play.</span>
-            </div>
-          </div>
-        </section>
+          <h2>3. Publicidade e identificadores (Google AdMob)</h2>
+        </div>
+        <p>
+          A versão gratuita do aplicativo exibe publicidade por meio do <strong>Google AdMob</strong>.
+          O AdMob pode coletar e utilizar identificadores de publicidade do dispositivo (como o
+          <em>Google Advertising ID — AAID</em>), dados de localização aproximada e dados de interação para:
+        </p>
+        <ul>
+          <li>Exibir anúncios relevantes e contextuais;</li>
+          <li>Evitar a repetição excessiva do mesmo anúncio (controle de frequência);</li>
+          <li>Detectar e prevenir fraudes de cliques ou impressões.</li>
+        </ul>
+        <p class="muted">
+          Usuários que adquirem a opção <em>Remover Anúncios</em> têm a exibição de publicidade desativada permanentemente.
+        </p>
+      </section>
 
-        <section id="publicidade" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge purple" aria-hidden="true">📢</div>
-            <h2>3. Publicidade e identificadores (Google AdMob)</h2>
+      <section id="telemetria" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+            </svg>
           </div>
-          <p>
-            A versão gratuita do aplicativo exibe publicidade por meio do <strong>Google AdMob</strong>.
-            O AdMob pode coletar e utilizar identificadores de publicidade do dispositivo (como o
-            <em>Google Advertising ID — AAID</em>), dados de localização aproximada e dados de interação para:
-          </p>
-          <ul>
-            <li>Exibir anúncios relevantes e contextuais;</li>
-            <li>Evitar a repetição excessiva do mesmo anúncio (controle de frequência);</li>
-            <li>Detectar e prevenir fraudes de cliques ou impressões.</li>
-          </ul>
-          <p class="muted">
-            <em>Usuários que adquirem a opção "Remover Anúncios" têm a exibição de publicidade desativada permanentemente.</em>
-          </p>
-        </section>
+          <h2>4. Telemetria e diagnóstico de falhas (Firebase)</h2>
+        </div>
+        <p>
+          Para melhorar continuamente a estabilidade, o desempenho e a usabilidade do aplicativo,
+          utilizamos serviços analíticos fornecidos pela Google:
+        </p>
+        <div class="info-grid">
+          <div class="info-tile">
+            <span class="label">Google Analytics for Firebase</span>
+            <span class="value">Coleta métricas estatísticas e anônimas de uso (como tempo de permanência em telas, frequência de sorteios e recursos mais utilizados), permitindo aprimorar o design e a experiência do jogador.</span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Firebase Crashlytics</span>
+            <span class="value">Coleta relatórios de erros, dados técnicos do dispositivo (modelo e versão do Android) e rastreamento de travamentos de forma anônima para que possamos corrigir falhas rapidamente.</span>
+          </div>
+        </div>
+      </section>
 
-        <section id="telemetria" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">📊</div>
-            <h2>4. Telemetria e diagnóstico de falhas (Firebase)</h2>
+      <section id="terceiros" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge purple" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
           </div>
-          <p>
-            Para melhorar continuamente a estabilidade, o desempenho e a usabilidade do aplicativo,
-            utilizamos serviços analíticos fornecidos pela Google:
-          </p>
-          <div class="info-grid">
-            <div class="info-tile">
-              <span class="label">Google Analytics for Firebase</span>
-              <span class="value">Coleta métricas estatísticas e anônimas de uso (como tempo de permanência em telas, frequência de sorteios e recursos mais utilizados), permitindo aprimorar o design e a experiência do jogador.</span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Firebase Crashlytics</span>
-              <span class="value">Coleta relatórios de erros, dados técnicos do dispositivo (modelo e versão do Android) e rastreamento de travamentos de forma anônima para que possamos corrigir falhas rapidamente.</span>
-            </div>
-          </div>
-        </section>
+          <h2>5. Provedores e serviços de terceiros</h2>
+        </div>
+        <p>
+          O aplicativo integra serviços de terceiros que possuem suas próprias políticas de privacidade.
+          Recomendamos a leitura das diretrizes de cada provedor:
+        </p>
+        <ul class="partner-links">
+          <li>
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+              <span>Google Play Services</span>
+              <span class="ext-arrow" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">
+              <span>Google AdMob</span>
+              <span class="ext-arrow" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">
+              <span>Google Analytics for Firebase &amp; Crashlytics</span>
+              <span class="ext-arrow" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
 
-        <section id="terceiros" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge purple" aria-hidden="true">🌐</div>
-            <h2>5. Provedores e serviços de terceiros</h2>
+      <section id="permissoes" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
           </div>
-          <p>
-            O aplicativo integra serviços de terceiros que possuem suas próprias políticas de privacidade.
-            Recomendamos a leitura das diretrizes de cada provedor:
-          </p>
-          <ul class="partner-links">
-            <li>
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-                <span>Google Play Services</span>
-                <span class="ext-arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">
-                <span>Google AdMob</span>
-                <span class="ext-arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">
-                <span>Google Analytics for Firebase &amp; Crashlytics</span>
-                <span class="ext-arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          </ul>
-        </section>
+          <h2>6. Permissões e recursos do dispositivo</h2>
+        </div>
+        <p>Utilizamos apenas os recursos estritamente necessários para entregar a experiência completa das arenas do jogo:</p>
+        <div class="info-grid">
+          <div class="info-tile">
+            <span class="label">Vibração (Haptic Feedback)</span>
+            <span class="value">Permissão <code>VIBRATE</code> usada exclusivamente para respostas táteis durante sorteios, giros da roleta e lançamento de dados.</span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Identificador de Anúncios</span>
+            <span class="value">Permissão <code>AD_ID</code> utilizada pelo Google AdMob apenas na versão gratuita suportada por publicidade.</span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Áudio e Narração Local</span>
+            <span class="value">Consulta ao motor de síntese de voz (<code>TextToSpeech</code>) do próprio Android e efeitos sonoros locais para narrar resultados.</span>
+          </div>
+        </div>
+      </section>
 
-        <section id="permissoes" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">⚙️</div>
-            <h2>6. Permissões e recursos do dispositivo</h2>
+      <section id="seguranca" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
           </div>
-          <p>Utilizamos apenas os recursos estritamente necessários para entregar a experiência completa das arenas do jogo:</p>
-          <div class="info-grid">
-            <div class="info-tile">
-              <span class="label">Vibração (Haptic Feedback)</span>
-              <span class="value">Permissão <code>VIBRATE</code> usada exclusivamente para respostas táteis durante sorteios, giros da roleta e lançamento de dados.</span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Identificador de Anúncios</span>
-              <span class="value">Permissão <code>AD_ID</code> utilizada pelo Google AdMob apenas na versão gratuita suportada por publicidade.</span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Áudio e Narração Local</span>
-              <span class="value">Consulta ao motor de síntese de voz (<code>TextToSpeech</code>) do próprio Android e efeitos sonoros locais para narrar resultados.</span>
-            </div>
-          </div>
-        </section>
+          <h2>7. Segurança dos dados</h2>
+        </div>
+        <p>
+          A segurança das suas informações é prioridade. Adotamos boas práticas recomendadas pelo setor
+          para proteger o funcionamento do aplicativo e a validação de compras:
+        </p>
+        <ul class="security-list">
+          <li><strong>Comunicação criptografada (HTTPS/TLS):</strong> todas as comunicações com os serviços do Google Play, AdMob e Firebase ocorrem por conexões cifradas.</li>
+          <li class="accent-green"><strong>Validação em camadas da compra:</strong> o status <em>Sem Anúncios</em> é validado no servidor oficial e protegido localmente por selo de integridade criptográfica <strong>SHA-256</strong>.</li>
+          <li class="accent-purple"><strong>Isolamento de preferências sensíveis:</strong> preferências de validação de compra são excluídas do backup automático em nuvem e de transferência entre aparelhos (<code>allowBackup="false"</code>).</li>
+          <li class="accent-red"><strong>Compromisso de transparência:</strong> nenhum método de transmissão pela internet ou armazenamento eletrônico é 100% imune, mas trabalhamos continuamente para manter nossos padrões de proteção atualizados.</li>
+        </ul>
 
-        <section id="seguranca" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge green" aria-hidden="true">🔒</div>
-            <h2>7. Segurança dos dados</h2>
+        <details class="tech-details">
+          <summary>
+            <span>Resumo técnico para auditoria</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+          <div class="tech-details-body">
+            <div>• <strong>Validação de compra:</strong> checagem estrutural local combinada com verificação server-side via Firebase Cloud Functions na API do Google Play.</div>
+            <div>• <strong>Integridade local:</strong> selo criptográfico <code>SHA-256</code> vinculado ao pacote, identificador do dispositivo, certificado de assinatura e token de compra.</div>
+            <div>• <strong>Exclusão de backup:</strong> <code>allowBackup="false"</code> no manifesto e exclusão explícita de <code>ad_free_prefs.xml</code> e <code>ad_free_secure_prefs.xml</code> nas regras de extração e backup.</div>
+            <div>• <strong>Dados de jogo:</strong> placares, perfis da roleta e preferências permanecem armazenados localmente no dispositivo, sem conta ou login.</div>
           </div>
-          <p>
-            A segurança das suas informações é prioridade. Adotamos boas práticas recomendadas pelo setor
-            para proteger o funcionamento do aplicativo e a validação de compras:
-          </p>
-          <ul class="security-list">
-            <li><strong>Comunicação criptografada (HTTPS/TLS):</strong> todas as comunicações com os serviços do Google Play, AdMob e Firebase ocorrem por conexões cifradas.</li>
-            <li class="accent-green"><strong>Validação em camadas da compra:</strong> o status <em>Sem Anúncios</em> é validado no servidor oficial e protegido localmente por selo de integridade criptográfica <strong>SHA-256</strong>.</li>
-            <li class="accent-purple"><strong>Isolamento de preferências sensíveis:</strong> preferências de validação de compra são excluídas do backup automático em nuvem e de transferência entre aparelhos (<code>allowBackup="false"</code>).</li>
-            <li class="accent-red"><strong>Compromisso de transparência:</strong> nenhum método de transmissão pela internet ou armazenamento eletrônico é 100% imune, mas trabalhamos continuamente para manter nossos padrões de proteção atualizados.</li>
-          </ul>
-        </section>
+        </details>
+      </section>
 
-        <section id="criancas" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge purple" aria-hidden="true">👨‍👩‍👧</div>
-            <h2>8. Privacidade de crianças</h2>
+      <section id="criancas" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge purple" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
           </div>
-          <p>
-            Nossos serviços não são direcionados a crianças menores de 13 anos e não coletamos intencionalmente
-            dados pessoais de crianças. Caso algum pai ou responsável identifique que dados foram involuntariamente
-            processados por serviços parceiros, solicitamos que entre em contato conosco para que possamos realizar
-            os esclarecimentos e providências cabíveis.
-          </p>
-        </section>
+          <h2>8. Privacidade de crianças</h2>
+        </div>
+        <p>
+          Nossos serviços não são direcionados a crianças menores de 13 anos e não coletamos intencionalmente
+          dados pessoais de crianças. Caso algum pai ou responsável identifique que dados foram involuntariamente
+          processados por serviços parceiros, solicitamos que entre em contato conosco para que possamos realizar
+          os esclarecimentos e providências cabíveis.
+        </p>
+      </section>
 
-        <section id="alteracoes" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">📝</div>
-            <h2>9. Alterações nesta Política de Privacidade</h2>
+      <section id="alteracoes" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
           </div>
-          <p>
-            Podemos atualizar esta Política de Privacidade periodicamente para refletir novas funcionalidades,
-            melhorias no aplicativo ou mudanças regulatórias. Recomendamos a consulta regular desta página.
-            Qualquer alteração entra em vigor imediatamente após sua publicação neste endereço, com a data de
-            atualização indicada no topo.
-          </p>
-        </section>
+          <h2>9. Alterações nesta Política de Privacidade</h2>
+        </div>
+        <p>
+          Podemos atualizar esta Política de Privacidade periodicamente para refletir novas funcionalidades,
+          melhorias no aplicativo ou mudanças regulatórias. Recomendamos a consulta regular desta página.
+          Qualquer alteração entra em vigor imediatamente após sua publicação neste endereço, com a data de
+          atualização indicada no topo.
+        </p>
+      </section>
 
-        <section id="contato" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge green" aria-hidden="true">✉️</div>
-            <h2>10. Contato e Suporte Oficial (LGPD)</h2>
+      <section id="contato" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
           </div>
-          <p>
-            Em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD) e as
-            políticas da Google Play, se você tiver dúvidas, sugestões, relatos de problema ou solicitações
-            relacionadas ao <strong>Jogada da VEZ</strong>, entre em contato com o nosso suporte:
+          <h2>10. Contato e Suporte Oficial (LGPD)</h2>
+        </div>
+        <p>
+          Em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD) e as
+          políticas da Google Play, se você tiver dúvidas, sugestões, relatos de problema ou solicitações
+          relacionadas ao <strong>Jogada da VEZ</strong>, entre em contato com o nosso suporte:
+        </p>
+        <div class="contact-card">
+          <p><strong>Aplicativo:</strong> Jogada da VEZ (Versão 1.0.0)</p>
+          <p><strong>Desenvolvedor:</strong> Rafael Sales Lins</p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/rafaelblack92-design" target="_blank" rel="noopener noreferrer">github.com/rafaelblack92-design</a></p>
+          <div class="contact-actions">
+            <a class="btn-email" href="mailto:suportelinsrafa@gmail.com?subject=Suporte%20do%20Jogada%20da%20VEZ&amp;body=---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Jogada%20da%20VEZ%0AVers%C3%A3o%3A%201.0.0%0A---------------------------------%0A%0AOl%C3%A1%2C%20equipe%20de%20suporte!%0A%0A%5BRelate%20aqui%20a%20sua%20mensagem%2C%20d%C3%BAvida%20ou%20sugest%C3%A3o%5D">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              suportelinsrafa@gmail.com
+            </a>
+            <button type="button" class="btn-copy-inline" id="copyEmailCard">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copiar endereço
+            </button>
+          </div>
+          <p class="contact-hint">
+            Ao clicar no botão acima, o seu aplicativo de e-mail abrirá automaticamente com o assunto "Suporte do Jogada da VEZ", o número da versão e o espaço pronto para você relatar a sua mensagem.
           </p>
-          <div class="contact-card">
-            <p><strong>Aplicativo:</strong> Jogada da VEZ (Versão 1.0.0)</p>
-            <p><strong>Desenvolvedor:</strong> Rafael Sales Lins</p>
-            <div>
-              <a class="btn-email" href="mailto:suportelinsrafa@gmail.com?subject=Suporte%20do%20Jogada%20da%20VEZ&amp;body=---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Jogada%20da%20VEZ%0AVers%C3%A3o%3A%201.0.0%0A---------------------------------%0A%0AOl%C3%A1%2C%20equipe%20de%20suporte!%0A%0A%5BRelate%20aqui%20a%20sua%20mensagem%2C%20d%C3%BAvida%20ou%20sugest%C3%A3o%5D">
-                ✉️ suportelinsrafa@gmail.com
-              </a>
-            </div>
-            <p class="contact-hint">
-              Ao clicar no botão acima, o seu aplicativo de e-mail abrirá automaticamente com o assunto "Suporte do Jogada da VEZ", o número da versão e o espaço pronto para você relatar a sua mensagem.
-            </p>
-          </div>
-        </section>
-      </article>
-    </div>
+        </div>
+      </section>
+    </article>
   </main>
 
   <footer>
@@ -1084,16 +1578,25 @@
   </footer>
 
   <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">
-    &#8593;
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
   </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    E-mail copiado: suportelinsrafa@gmail.com
+  </div>
 
   <script>
     (function () {
       const root = document.documentElement;
-      const btn = document.getElementById("themeToggle");
-      const icon = document.getElementById("themeIcon");
-      const label = document.getElementById("themeLabel");
+      const themeBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
       const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+      const SUN_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+      const MOON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
       function isDarkNow() {
         const manual = root.getAttribute("data-theme");
@@ -1102,36 +1605,128 @@
         return media.matches;
       }
 
-      function syncButton() {
+      function syncThemeButton() {
         const dark = isDarkNow();
-        icon.textContent = dark ? "☀️" : "🌙";
-        label.textContent = dark ? "Claro" : "Escuro";
+        themeIcon.innerHTML = dark ? SUN_SVG : MOON_SVG;
+        themeLabel.textContent = dark ? "Claro" : "Escuro";
       }
 
-      btn.addEventListener("click", function () {
+      themeBtn.addEventListener("click", function () {
         root.setAttribute("data-theme", isDarkNow() ? "light" : "dark");
-        syncButton();
+        syncThemeButton();
       });
 
-      media.addEventListener("change", syncButton);
-      syncButton();
+      media.addEventListener("change", syncThemeButton);
+      syncThemeButton();
 
-      const backToTop = document.getElementById("backToTop");
+      /* Copiar e-mail e imprimir PDF */
+      const EMAIL = "suportelinsrafa@gmail.com";
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
 
-      function toggleBackToTop() {
-        if (window.scrollY > 320) {
-          backToTop.classList.add("visible");
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("visible");
+        }, 2500);
+      }
+
+      function copySupportEmail() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL).then(function () {
+            showToast("E-mail copiado: " + EMAIL);
+          }).catch(function () {
+            fallbackCopy();
+          });
         } else {
-          backToTop.classList.remove("visible");
+          fallbackCopy();
         }
+      }
+
+      function fallbackCopy() {
+        const area = document.createElement("textarea");
+        area.value = EMAIL;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          showToast("E-mail copiado: " + EMAIL);
+        } catch (e) {
+          showToast("Suporte: " + EMAIL);
+        }
+        document.body.removeChild(area);
+      }
+
+      document.getElementById("copyEmailTop").addEventListener("click", copySupportEmail);
+      document.getElementById("copyEmailCard").addEventListener("click", copySupportEmail);
+      document.getElementById("printPageBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      /* Progresso de leitura, Voltar ao topo e Scrollspy na sidebar + chips mobile */
+      const progressBar = document.getElementById("readingProgress");
+      const backToTop = document.getElementById("backToTop");
+      const sections = Array.from(document.querySelectorAll("section.policy-section[id]"));
+      const sideLinks = Array.from(document.querySelectorAll("#sidebarNav a"));
+      const mobileLinks = Array.from(document.querySelectorAll("#mobileToc a"));
+      const mobileTocScroll = document.getElementById("mobileToc");
+
+      function setActiveSection(id) {
+        sideLinks.forEach(function (link) {
+          const match = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("active", match);
+          if (match) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        mobileLinks.forEach(function (link) {
+          const match = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("active", match);
+          if (match && mobileTocScroll && mobileTocScroll.offsetParent !== null) {
+            const targetLeft = link.offsetLeft - (mobileTocScroll.clientWidth - link.offsetWidth) / 2;
+            mobileTocScroll.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        });
+      }
+
+      function updateOnScroll() {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+
+        backToTop.classList.toggle("visible", scrollTop > 320);
+
+        if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 16) {
+          setActiveSection(sections[sections.length - 1].id);
+          return;
+        }
+
+        const offset = 150;
+        let currentId = sections[0].id;
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= offset) {
+            currentId = sections[i].id;
+          }
+        }
+        setActiveSection(currentId);
       }
 
       backToTop.addEventListener("click", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      window.addEventListener("scroll", toggleBackToTop, { passive: true });
-      toggleBackToTop();
+      window.addEventListener("scroll", updateOnScroll, { passive: true });
+      window.addEventListener("resize", updateOnScroll, { passive: true });
+      updateOnScroll();
     })();
   </script>
 </body>
